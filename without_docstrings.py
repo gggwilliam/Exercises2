@@ -7,15 +7,15 @@ def summarize_measurements(
     scale: float = 1.0,
     max_abs_value: float | None = None,
 ) -> tuple[float, float, int]:
-    """The function take a list of measurements, which is the only required argument. 
+    """The function takes a list of measurements, which is the only required argument. 
     The list can be integers or floats. Optional arguments is background measurment in float, with a default value 
     0.0 if not given by the user. Optional argument is also scale in float, with default 1.0.
     Optional argument is also max absolute value, default is that there is no max abs val. Note that 
     scale must be positive and finite, background must be finite and maximum value cannot be negative.
     The function will first subtract the background from the measurements and then scale accordingly.
-    Measurements that are larger than the potentially given max will not be processed. 
-    When the measurements have been filtered, the mean and spread is calculated.
-    The function outputs a tuple with the mean, spread and number of valid/processed measurments."""
+    Measurements with an absolute value larger than the potentially given max will not be processed. 
+    When the measurements have been filtered, the mean and the standard deviation are calculated.
+    The function outputs a tuple with the mean, standard deviation and number of valid/processed measurements."""
 
     if not readings:
         raise ValueError("No measurements provided")
