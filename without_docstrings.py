@@ -7,6 +7,11 @@ def summarize_measurements(
     scale: float = 1.0,
     max_abs_value: float | None = None,
 ) -> tuple[float, float, int]:
+    """The function take a list of measurements, which is the only required argument. 
+    The list can be integers or floats. Optional arguments is background measurment in float, with a default value 
+    0.0 if not given by the user. Optional argument is also scale in float, with default 1.0.
+    Optional argument is also max absolute value, default is that there is no max abs val. Note that 
+    scale must be positive and finite, background must be finite and maximum value cannot be negative. . ...and scales it accordingly  """
 
     if not readings:
         raise ValueError("No measurements provided")
@@ -42,6 +47,9 @@ def summarize_measurements(
 
     return mean, sqrt(variance), len(processed)
 
+numbers = []
+
+print(summarize_measurements(numbers))
 
 def detect_signal_events(
     signal: list[float],
