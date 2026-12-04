@@ -51,9 +51,11 @@ def summarize_measurements(
 
     return mean, sqrt(variance), len(processed)
 
-numbers = []
+#numbers = []
 
-print(summarize_measurements(numbers))
+#print(summarize_measurements(numbers))
+
+
 
 def detect_signal_events(
     signal: list[float],
@@ -100,3 +102,10 @@ def detect_signal_events(
         events.append((start, last_hit + 1, peak))
 
     return events
+
+
+signal = [1., 2., 1., 4., 5., 67., 0.1, 5., 6., 1.]
+
+thresh = 0.5
+
+print(detect_signal_events(signal, thresh))
