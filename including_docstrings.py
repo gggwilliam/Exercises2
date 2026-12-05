@@ -7,11 +7,11 @@ def summarize_measurements(
     scale: float = 1.0,
     max_abs_value: float | None = None,
 ) -> tuple[float, float, int]:
-    """The function takes a list of measurements, which is the only required argument. 
-    The list can be integers or floats. Optional arguments is background measurment in float, with a default value 
+    """The function takes a list of measurements in float, which is the only required argument. 
+    Optional arguments is background measurment in float, with a default value 
     0.0 if not given by the user. Optional argument is also scale in float, with default 1.0.
     Optional argument is also max absolute value, default is that there is no max abs val. Note that 
-    scale must be positive and finite, background must be finite and maximum value cannot be negative.
+    scale must be positive and finite, background must be finite and maximum value cannot be negative, otherwise the function will raise these requirements.
     The function will first subtract the background from the measurements and then scale accordingly.
     Measurements with an absolute value larger than the potentially given max will not be processed. 
     When the measurements have been filtered, the mean and the standard deviation are calculated.
@@ -51,9 +51,13 @@ def summarize_measurements(
 
     return mean, sqrt(variance), len(processed)
 
-#numbers = []
+#Example:
 
-#print(summarize_measurements(numbers))
+numbers = [1.0, 3.0, 4.0, 6.7, 2.3, 1.0]
+new_bckgrnd = 0.2
+new_scale = 1.4
+
+print("Summarize measurments function output:", summarize_measurements(numbers, new_bckgrnd, new_scale))
 
 
 
@@ -67,8 +71,9 @@ def detect_signal_events(
     It has two arguments that it need, and two arguments that are optional. First argument that is needed is the signal data
     in the form of a list of floats. The next one is the threshold, on the basis of which the signal is filtered. That is, datapoints
     below the threshold are discarded or treated as gaps. Optional arguments are minimum hits and maximum gap. Minimum hits determines how few
-    datapoints above the threshold is needed before an event is registrered. This must be positive. Maximum gap determines how many datapoints below 
-    the threshold are allowed inbetween datapoints above the threshold for them to be considered part of the same event.
+    datapoints above the threshold is needed before an event is registrered. This must be positive. 
+    If min_hits isnt positive, the requirement is raised. The same goes if max_gap is negative. 
+    Maximum gap determines how many datapoints below the threshold are allowed inbetween datapoints above the threshold for them to be considered part of the same event.
     The function will output a tuple with the start index, the last index+1 and the peak signal for the given event. Last index+1 is given
     because python will included index 0 and exclude index 10  when doing signal[0:10]. One could imagine a relevant dataset would be
     data from a geiger muller counter."""
@@ -113,8 +118,10 @@ def detect_signal_events(
     return events
 
 
+#Example:
+
 signal = [1., 2., 1., 4., 5., 67., 0.1, 5., 6., 1.]
 
 thresh = 0.5
 
-print(detect_signal_events(signal, thresh))
+print("Detect signal events output:", detect_signal_events(signal, thresh))
