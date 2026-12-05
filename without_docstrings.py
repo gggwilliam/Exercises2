@@ -63,6 +63,15 @@ def detect_signal_events(
     min_hits: int = 2,
     max_gap: int = 0,
 ) -> list[tuple[int, int, float]]:
+    """The function will determine how many events present in a dataset, their start and finish index, and their peak.
+    It has two arguments that it need, and two arguments that are optional. First argument that is needed is the signal data
+    in the form of a list of floats. The next one is the threshold, on the basis of which the signal is filtered. That is, datapoints
+    below the threshold are discarded or treated as gaps. Optional arguments are minimum hits and maximum gap. Minimum hits determines how few
+    datapoints above the threshold is needed before an event is registrered. This must be positive. Maximum gap determines how many datapoints below 
+    the threshold are allowed inbetween datapoints above the threshold for them to be considered part of the same event.
+    The function will output a tuple with the start index, the last index+1 and the peak signal for the given event. Last index+1 is given
+    because python will included index 0 and exclude index 10  when doing signal[0:10]. One could imagine a relevant dataset would be
+    data from a geiger muller counter."""
 
     if min_hits < 1:
         raise ValueError("min_hits must be positive")
