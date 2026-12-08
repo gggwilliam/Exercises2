@@ -17,7 +17,7 @@ def summarize_measurements(
             measurement. Defaults to 0.0.
             scale (float): Scaling factor applied to the measurements.
             Defaults to 1.0.
-        max_abs_value (float | None): Maximum allowed absolute value for
+            max_abs_value (float | None): Maximum allowed absolute value for
             a measurement. Measurements exceeding this value are excluded.
             Defaults to None (no maximum).
 
@@ -34,10 +34,7 @@ def summarize_measurements(
             new_bckgrnd = 0.2
             new_scale = 1.4
             summarize_measurements(numbers, new_bckgrnd, new_scale)
-            returns 
-
-
-     
+            returns (3.9199999999999995, 2.751750957723706, 6)
     """
 
     if not readings:
@@ -74,15 +71,6 @@ def summarize_measurements(
 
     return mean, sqrt(variance), len(processed)
 
-#Example:
-
-numbers = [1.0, 3.0, 4.0, 6.7, 2.3, 1.0]
-new_bckgrnd = 0.2
-new_scale = 1.4
-
-print("Summarize measurments function output:", summarize_measurements(numbers, new_bckgrnd, new_scale))
-
-
 
 def detect_signal_events(
     signal: list[float],
@@ -90,16 +78,38 @@ def detect_signal_events(
     min_hits: int = 2,
     max_gap: int = 0,
 ) -> list[tuple[int, int, float]]:
-    """The function will determine how many events present in a dataset, their start and finish index, and their peak.
-    It has two arguments that it need, and two arguments that are optional. First argument that is needed is the signal data
-    in the form of a list of floats. The next one is the threshold, on the basis of which the signal is filtered. That is, datapoints
-    below the threshold are discarded or treated as gaps. Optional arguments are minimum hits and maximum gap. Minimum hits determines how few
-    datapoints above the threshold is needed before an event is registrered. This must be positive. 
-    If min_hits isnt positive, the requirement is raised. The same goes if max_gap is negative. 
-    Maximum gap determines how many datapoints below the threshold are allowed inbetween datapoints above the threshold for them to be considered part of the same event.
-    The function will output a tuple with the start index, the last index+1 and the peak signal for the given event. Last index+1 is given
-    because python will included index 0 and exclude index 10  when doing signal[0:10]. One could imagine a relevant dataset would be
-    data from a geiger muller counter."""
+    """ Description:
+            The function will determine how many events present in a dataset,
+            their start and finish index, and their peak.
+
+        Args:
+            signal (list[float]): Signal data in the form of a list of floats.
+            threshold (float): The threshold on the basis of which the signal
+            is filtered. That is, datapoints below the threshold are
+            discarded or treated as gaps.
+            min_hits (int): Determines how few datapoints above the threshold
+            is needed before an event is registered. This must be positive.
+            max_gap (int): Determines how many datapoints below the threshold
+            are allowed in between datapoints above the threshold for them
+            to be considered part of the same event.
+
+        Returns:
+            tuple: A tuple with the start index, the last index+1 and the peak
+            signal for the given event. Last index+1 is given because
+            Python will include index 0 and exclude index 10 when doing
+            signal[0:10].
+
+        Raises:
+            ValueError: If min_hits isn't positive or if max_gap is negative.
+
+        Example:
+            signal = [1., 2., 1., 4., 5., 67., 0.1, 5., 6., 1.]
+            thresh = 0.5
+            detect_signal_events(signal, thresh) returns [(0, 6, 67.0), (7, 10, 6.0)]        
+
+            One could imagine a relevant dataset would be data from a
+            Geiger-Müller counter.
+"""
 
     if min_hits < 1:
         raise ValueError("min_hits must be positive")
@@ -141,10 +151,3 @@ def detect_signal_events(
     return events
 
 
-#Example:
-
-signal = [1., 2., 1., 4., 5., 67., 0.1, 5., 6., 1.]
-
-thresh = 0.5
-
-print("Detect signal events output:", detect_signal_events(signal, thresh))
