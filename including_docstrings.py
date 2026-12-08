@@ -29,9 +29,16 @@ def summarize_measurements(
             ValueError: If scale is not positive and finite, background is not
             finite, or max_abs_value is negative.
 
-        Example:
+        Example: 
+            numbers = [1.0, 3.0, 4.0, 6.7, 2.3, 1.0]
+            new_bckgrnd = 0.2
+            new_scale = 1.4
+            summarize_measurements(numbers, new_bckgrnd, new_scale)
+            returns 
+
+
      
-"""
+    """
 
     if not readings:
         raise ValueError("No measurements provided")
