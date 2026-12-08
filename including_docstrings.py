@@ -7,15 +7,31 @@ def summarize_measurements(
     scale: float = 1.0,
     max_abs_value: float | None = None,
 ) -> tuple[float, float, int]:
-    """The function takes a list of measurements in float, which is the only required argument. 
-    Optional arguments is background measurment in float, with a default value 
-    0.0 if not given by the user. Optional argument is also scale in float, with default 1.0.
-    Optional argument is also max absolute value, default is that there is no max abs val. Note that 
-    scale must be positive and finite, background must be finite and maximum value cannot be negative, otherwise the function will raise these requirements.
-    The function will first subtract the background from the measurements and then scale accordingly.
-    Measurements with an absolute value larger than the potentially given max will not be processed. 
-    When the measurements have been filtered, the mean and the standard deviation are calculated.
-    The function outputs a tuple with the mean, standard deviation and number of valid/processed measurements."""
+    """ Description:
+            Computes the mean, standard deviation and number of valid/processed
+            measurements in a list of measurements.
+
+        Args:
+            readings (list[float]): A list of measurements.
+            background (float): Background measurement to subtract from each
+            measurement. Defaults to 0.0.
+            scale (float): Scaling factor applied to the measurements.
+            Defaults to 1.0.
+        max_abs_value (float | None): Maximum allowed absolute value for
+            a measurement. Measurements exceeding this value are excluded.
+            Defaults to None (no maximum).
+
+        Returns:
+            tuple: A tuple containing the mean, standard deviation and number
+            of valid/processed measurements.
+
+        Raises:
+            ValueError: If scale is not positive and finite, background is not
+            finite, or max_abs_value is negative.
+
+        Example:
+     
+"""
 
     if not readings:
         raise ValueError("No measurements provided")
