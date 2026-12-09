@@ -21,52 +21,61 @@ history = random_history_generator(nevents)
 
 #The pacifist
 
-def pacifist(x: list[int]) -> list[int]:
+def pacifist(x: list[int]) -> int:
     """Docstring"""
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
+    if len(x) == 0:
+        return 0
+
     for i in range(len(x)):
         actions.append(0)    
-    return actions 
+    return actions[-1]
 
 
 #The warmonger
 
-def warmonger(x: list[int]) -> list[int]:
+def warmonger(x: list[int]) -> int:
     """Docstring"""
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
+    if len(x) == 0:
+        return 1
     for i in range(len(x)):
         actions.append(1)
-    return actions
+    return actions[-1]
 
 
 #The copycat
 
-def copycat(x: list[int]) -> list[int]:
+def copycat(x: list[int]) -> int:
     """Docstring"""
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
+    if len(x) == 0:
+        return 0
     for i in range(len(x)):
         if i == 0:
             actions.append(0)
         else:
             actions.append(x[i-1])
-    return actions    
+    return actions[-1]    
 
 
 #Two strikes
 
-def twostrikes(x: list[int]) -> list[int]:
+def twostrikes(x: list[int]) -> int:
     """Docstring"""
     actions = []
     hits = 0 
     olivebranches = 0
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
+    if len(x) == 0:
+        return 0
     for i in range(len(x)):
         if hits >= 2:
             actions.append(1)
@@ -76,16 +85,18 @@ def twostrikes(x: list[int]) -> list[int]:
             hits += 1
         else:
             olivebranches += 1
-    return actions 
+    return actions[-1] 
 
 
 #The forgiver
 
-def forgiver(x: list[int]) -> list[int]:
+def forgiver(x: list[int]) -> int:
     """Docstring"""
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
+    if len(x) == 0:
+        return 0
     for i in range(len(x)):
         if i < 2:
             actions.append(0)
@@ -94,31 +105,35 @@ def forgiver(x: list[int]) -> list[int]:
                 actions.append(1)
             else:
                 actions.append(0)
-    return actions 
+    return actions[-1] 
 
 
 #The raidor
 
-def raidor(x: list[int]) -> list[int]:
+def raidor(x: list[int]) -> int:
     """Docstring"""
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
+    if len(x) == 0:
+        return 0
     for i in range(len(x)):
         if (i+1) % 5 == 0:
             actions.append(1)
         else:
             actions.append(0)
-    return actions 
+    return actions[-1] 
 
 
 #The optimizer
 
-def optimizer(x: list[int]) -> list[int]:
+def optimizer(x: list[int]) -> int:
     """Docstring"""
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
+    if len(x) == 0:
+        return 0
     for i in range(len(x)):
         if i == 0:
                 actions.append(0)
@@ -137,16 +152,18 @@ def optimizer(x: list[int]) -> list[int]:
             actions.append(actions[i-1])
         else:
             actions.append(1 - actions[i-1])
-    return actions 
+    return actions[-1] 
 
 
 #The endgamer
 
-def endgamer(x: list[int]) -> list[int]:
+def endgamer(x: list[int]) -> int:
     """Docstring"""
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
+    if len(x) == 0:
+        return 0
     for i in range(len(x)):
         if i == 0:
             actions.append(0)
@@ -155,38 +172,42 @@ def endgamer(x: list[int]) -> list[int]:
             actions.append(x[i-1])
         else:
             actions.append(1)
-    return actions 
+    return actions[-1] 
 
-#print("H:", history)
-#print("P:", pacifist(history))
-#print("W:", warmonger(history))
-#print("C:", copycat(history))
-#print("T:", twostrikes(history))
-#print("F:", forgiver(history))
-#print("R:", raidor(history))
-#print("O:", optimizer(history))
-#print("E:", endgamer(history))
+print("H:", history)
+print("P:", pacifist(history))
+print("W:", warmonger(history))
+print("C:", copycat(history))
+print("T:", twostrikes(history))
+print("F:", forgiver(history))
+print("R:", raidor(history))
+print("O:", optimizer(history))
+print("E:", endgamer(history))
 
 
 def one_v_one(x,y):
     p1_pros_gain = 0
     p2_pros_gain = 0
-    for in in range(len(x)):
-        if x[i] == 0 and y[i] == 0:
+    p1_history = []
+    p2_history = []
+    for i in range(100):
+        p1_action = x(p2_history)[-1]
+        p2_action = y(p1_history)[-1]
+        if p1_actions[i] == 0 and p2_actions[i] == 0:
             p1_pros_gain += 3
             p2_pros_gain += 3
-        if x[i] == 0 and y[i] == 1:
+        if p1_actions[i] == 0 and p2_actions[i] == 1:
             p2_pros_gain += 5
-        if x[i] == 1 and y[i] == 0:
+        if p1_actions[i] == 1 and p2_actions[i] == 0:
             p1_pros_gain += 5
-        if x[i] == 1 and y[i] == 1:
+        if p1_actions[i] == 1 and p2_actions[i] == 1:
             p1_pros_gain += 1
             p2_pros_gain += 1
-    p1_mean_pros = p1_pros_gain/len(x)
-    p2_mean_pros = p2_pros_gain/len(x)
+    p1_mean_pros = p1_pros_gain/len(p1_actions)
+    p2_mean_pros = p2_pros_gain/len(p1_actions)
     return p1_mean_pros, p2_mean_pros
 
-
+#print(one_v_one(pacifist, endgamer))
 
 
 
