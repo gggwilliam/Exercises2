@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot
 
 #attack = 1
 #olivebranch = 0
@@ -218,6 +219,24 @@ def one_v_one(x,y,z):
 print(one_v_one(pacifist, warmonger, nrounds))
 
 
+#Tournament:
 
-#strategies = [pacifist, warmonger, copycat, twotrikes, forgiver, raidor, optimizer, endgamer]
+competitors = [pacifist, warmonger, copycat, twostrikes, forgiver, raidor, optimizer, endgamer]
 
+mean_pros = np.zeros(len(competitors))
+
+for i in range(len(competitors)):
+    for j in range(len(competitors)):
+        mean_pros[i] += one_v_one(competitors[i], competitors[j], nrounds)[0]
+
+mean_pros = mean_pros/len(competitors)
+
+ranking = np.argsort(mean_pros)[::-1]
+
+for i in ranking:
+    print(competitors[i].__name__, mean_pros[i])
+
+
+
+
+         
