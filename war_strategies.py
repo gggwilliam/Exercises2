@@ -174,40 +174,48 @@ def endgamer(x: list[int]) -> int:
             actions.append(1)
     return actions[-1] 
 
-print("H:", history)
-print("P:", pacifist(history))
-print("W:", warmonger(history))
-print("C:", copycat(history))
-print("T:", twostrikes(history))
-print("F:", forgiver(history))
-print("R:", raidor(history))
-print("O:", optimizer(history))
-print("E:", endgamer(history))
+#print("H:", history)
+#print("P:", pacifist(history))
+#print("W:", warmonger(history))
+#print("C:", copycat(history))
+#print("T:", twostrikes(history))
+#print("F:", forgiver(history))
+#print("R:", raidor(history))
+#print("O:", optimizer(history))
+#print("E:", endgamer(history))
 
+nrounds = 100
 
-def one_v_one(x,y):
+def one_v_one(x,y,z):
+    """docstring"""
+    if not isinstance(z, int):
+        raise TypeError("z must be an integer.")
+    if z <= 0:
+        raise ValueError("z must be positive.")
     p1_pros_gain = 0
     p2_pros_gain = 0
     p1_history = []
     p2_history = []
-    for i in range(100):
-        p1_action = x(p2_history)[-1]
-        p2_action = y(p1_history)[-1]
-        if p1_actions[i] == 0 and p2_actions[i] == 0:
+    for i in range(z):
+        p1_action = x(p2_history)
+        p2_action = y(p1_history)
+        p1_history.append(p1_action)
+        p2_history.append(p2_action)
+        if p1_action == 0 and p2_action == 0:
             p1_pros_gain += 3
             p2_pros_gain += 3
-        if p1_actions[i] == 0 and p2_actions[i] == 1:
+        if p1_action == 0 and p2_action == 1:
             p2_pros_gain += 5
-        if p1_actions[i] == 1 and p2_actions[i] == 0:
+        if p1_action == 1 and p2_action == 0:
             p1_pros_gain += 5
-        if p1_actions[i] == 1 and p2_actions[i] == 1:
+        if p1_action == 1 and p2_action == 1:
             p1_pros_gain += 1
             p2_pros_gain += 1
-    p1_mean_pros = p1_pros_gain/len(p1_actions)
-    p2_mean_pros = p2_pros_gain/len(p1_actions)
+    p1_mean_pros = p1_pros_gain/z
+    p2_mean_pros = p2_pros_gain/z
     return p1_mean_pros, p2_mean_pros
 
-#print(one_v_one(pacifist, endgamer))
+print(one_v_one(pacifist, warmonger, nrounds))
 
 
 
