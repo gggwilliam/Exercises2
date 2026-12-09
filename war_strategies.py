@@ -5,7 +5,23 @@ import matplotlib.pyplot
 #olivebranch = 0
 
 def random_history_generator(x: int) -> list[int]:
-    """Docstring"""
+    """Docstring
+    Description: This function generates a random history of actions (0s and 1s) of length x.
+    
+    Args:
+        x (int): The length of the history to be generated. Must be a positive integer
+        
+    Returns:
+        list[int]: A list of length x containing random 0s and 1s.
+        
+    Raises:
+        TypeError: If x is not an integer.
+        ValueError: If x is not a positive integer.
+        
+    Example:
+        >>> random_history_generator(5)
+        [0, 1, 0, 1, 1]
+        """
     history = []
     if not isinstance(x, int):
         raise TypeError("x must be an integer")
@@ -23,7 +39,22 @@ history = random_history_generator(nevents)
 #The pacifist
 
 def pacifist(x: list[int]) -> int:
-    """Docstring"""
+    """Docstring
+    Description: This function implements the pacifist strategy, which always chooses peace (0) regardless of the opponent's previous actions.
+    
+    Args:
+        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        
+    Returns:
+        int: Always returns 0, indicating peace.
+        
+    Raises:
+        TypeError: If x is not a list.
+        
+    Example:
+        >>> pacifist([0, 1, 0])
+        0
+    """
     if not isinstance(x, list):
         raise TypeError("x must be a list.")    
     return 0
@@ -32,7 +63,22 @@ def pacifist(x: list[int]) -> int:
 #The warmonger
 
 def warmonger(x: list[int]) -> int:
-    """Docstring"""
+    """Docstring
+    Description: This function implements the warmonger strategy, which always chooses to attack (1) regardless of the opponent's previous actions.
+    
+    Args:
+        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        
+    Returns:
+        int: Always returns 1, indicating an attack.
+        
+    Raises:
+        TypeError: If x is not a list.
+        
+    Example:
+        >>> warmonger([0, 1, 0])
+        1
+    """
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
     return 1
@@ -41,7 +87,22 @@ def warmonger(x: list[int]) -> int:
 #The copycat
 
 def copycat(x: list[int]) -> int:
-    """Docstring"""
+    """Docstring
+    Description: This function implements the copycat strategy, which mimics the opponent's previous action.
+    
+    Args:
+        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        
+    Returns:
+        int: Returns the same action as the opponent's previous action.
+        
+    Raises:
+        TypeError: If x is not a list.
+        
+    Example:
+        >>> copycat([0, 1, 0])
+        0
+    """
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
     if len(x) == 0:
@@ -53,7 +114,22 @@ def copycat(x: list[int]) -> int:
 #Two strikes
 
 def twostrikes(x: list[int]) -> int:
-    """Docstring"""
+    """Docstring
+    Description: This function implements the two strikes strategy, which attacks after the opponent has attacked twice.
+    
+    Args:
+        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        
+    Returns:
+        int: Returns 1 if the opponent has attacked twice, otherwise returns 0.
+        
+    Raises:
+        TypeError: If x is not a list.
+        
+    Example:
+        >>> twostrikes([0, 1, 1])
+        1
+    """
     actions = []
     hits = 0 
     olivebranches = 0
@@ -76,7 +152,22 @@ def twostrikes(x: list[int]) -> int:
 #The forgiver
 
 def forgiver(x: list[int]) -> int:
-    """Docstring"""
+    """Docstring
+    Description: This function implements the forgiver strategy, which forgives the opponent's previous action. Only attacks if the opponent has attacked twice in a row.
+    
+    Args:
+        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        
+    Returns:
+        int: Returns 1 if the opponent has attacked twice in a row, otherwise returns 0.
+        
+    Raises:
+        TypeError: If x is not a list.
+        
+    Example:
+        >>> forgiver([0, 1, 0])
+        1
+    """
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
@@ -96,7 +187,22 @@ def forgiver(x: list[int]) -> int:
 #The raidor
 
 def raidor(x: list[int]) -> int:
-    """Docstring"""
+    """Docstring
+    Description: This function implements the raidor strategy, which attacks every 5th round regardless of the opponent's previous actions.
+    
+    Args:
+        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        
+    Returns:
+        int: Returns 1 if the current round is the 5th round, otherwise returns 0.
+        
+    Raises:
+        TypeError: If x is not a list.
+        
+    Example:
+        >>> raidor([0, 1, 0, 1, 0])
+        1
+    """
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
@@ -115,7 +221,22 @@ def raidor(x: list[int]) -> int:
 #The optimizer
 
 def optimizer(x: list[int]) -> int:
-    """Docstring"""
+    """Docstring
+    Description: This function implements the optimizer strategy, which chooses the action that maximizes prosperity, based on the opponent's previous actions.
+    
+    Args:
+        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        
+    Returns:
+        int: Returns the action that maximizes prosperity.
+        
+    Raises:
+        TypeError: If x is not a list.
+        
+    Example:
+        >>> optimizer([0, 1, 0])
+        1
+    """
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
@@ -144,7 +265,22 @@ def optimizer(x: list[int]) -> int:
 #The endgamer
 
 def endgamer(x: list[int]) -> int:
-    """Docstring"""
+    """Docstring
+    Description: This function implements the endgamer strategy, which copycats the first 95 times but then attacks in the last 5 rounds of the game, regardless of the opponent's previous actions.
+    
+    Args:
+        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        
+    Returns:
+        int: Returns 1 if the current round is in the last 5 rounds, otherwise returns 0.
+        
+    Raises:
+        TypeError: If x is not a list.
+        
+    Example:
+        >>> endgamer([0, 1, 0, 1, 0])
+        0
+    """
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
 
@@ -168,8 +304,25 @@ print("E:", endgamer(history))
 
 nrounds = 100
 
-def one_v_one(x,y,z):
-    """docstring"""
+def one_v_one(x: callable, y: callable, z: int) -> tuple[float, float]:
+    """Docstring
+    Description: This function simulates a one-on-one game between two strategies, x and y, for z rounds. It calculates the mean prosperity gained by each strategy over the rounds.
+    
+    Args:
+        x (function): The first strategy function.
+        y (function): The second strategy function.
+        z (int): The number of rounds to simulate. Must be a positive integer.
+        
+    Returns:
+        tuple[float, float]: A tuple containing the mean prosperity gained by strategy x and strategy y over z rounds
+        
+    Raises:
+        TypeError: If z is not an integer.
+        ValueError: If z is not a positive integer.
+        
+    Example:
+        >>> one_v_one(pacifist, warmonger, 10)
+        (0.0, 5.0)"""
     if not isinstance(z, int):
         raise TypeError("z must be an integer.")
     if z <= 0:
@@ -274,7 +427,22 @@ for i in ranking:
 #trying to make my own strategy, that attacks twice when attacked once:
 
 def retribution(x: list[int]) -> int:
-    """Docstring"""
+    """Docstring
+    Description: This function implements the retribution strategy, which attacks twice when attacked once by the opponent. 2 counterattacks are given for every attack by the opponent.
+    
+    Args:
+        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        
+    Returns:
+        int: Returns 1 if the opponent has attacked, otherwise returns 0.
+        
+    Raises:
+        TypeError: If x is not a list.
+        
+    Example:
+        >>> retribution([0, 1, 0])
+        1
+    """
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
 
