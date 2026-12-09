@@ -18,7 +18,7 @@ nevents = 10
 
 history = random_history_generator(nevents)
 
-print("History:", history)
+print("H:", history)
 
 
 #The pacifist
@@ -32,7 +32,7 @@ def pacifist(x: list[int]) -> list[int]:
         actions.append(0)    
     return actions 
 
-print("Pacifist:", pacifist(history))
+print("P:", pacifist(history))
 
 
 #The warmonger
@@ -40,11 +40,13 @@ print("Pacifist:", pacifist(history))
 def warmonger(x: list[int]) -> list[int]:
     "Docstring"
     actions = []
+    if not isinstance(x, list):
+        raise TypeError("x must be a list.")
     for i in range(len(x)):
         actions.append(1)
     return actions
 
-print("Warmonger:", warmonger(history))
+print("W:", warmonger(history))
 
 
 #The copycat
@@ -52,6 +54,8 @@ print("Warmonger:", warmonger(history))
 def copycat(x: list[int]) -> list[int]:
     """Docstring"""
     actions = []
+    if not isinstance(x, list):
+        raise TypeError("x must be a list.")
     for i in range(len(x)):
         if i == 0:
             actions.append(0)
@@ -59,4 +63,29 @@ def copycat(x: list[int]) -> list[int]:
             actions.append(history[i])
     return actions    
 
-print("Copycat:", copycat(history))
+print("C:", copycat(history))
+
+
+#Two strikes
+
+def twostrikes(x: list[int]) -> list[int]:
+    """Docstring"""
+    actions = []
+    hits = 0 
+    olivebranches = 0
+    if not isinstance(x, list):
+        raise TypeError("x must be a list.")
+    for i in range(len(x)):
+        if hits >= 2:
+            actions.append(1)
+        else:
+            actions.append(0)
+        if x[i] == 1:
+            hits += 1
+        else:
+            olivebranches += 1
+
+        
+    return actions 
+
+print("T:", twostrikes(history))
