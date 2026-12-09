@@ -175,7 +175,7 @@ def forgiver(x: list[int]) -> int:
         TypeError: If x is not a list.
         
     Example:
-        >>> forgiver([0, 1, 0])
+        >>> forgiver([0, 1, 1])
         1
     """
     actions = []
@@ -436,39 +436,42 @@ for i in ranking:
 
 #trying to make my own strategy, that attacks twice when attacked once:
 
+
+
 def retribution(x: list[int]) -> int:
     """Docstring
-    Description: This function implements the retribution strategy, which attacks twice when attacked once by the opponent. 2 counterattacks are given for every attack by the opponent.
-    
-    Args:
-        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        Description: This function implements the retribution strategy, which attacks twice when attacked once by the opponent. 2 counterattacks are given for every attack by the opponent.
         
-    Returns:
-        int: Returns 1 if the opponent has attacked, otherwise returns 0.
-        
-    Raises:
-        TypeError: If x is not a list.
-        
-    Example:
-        >>> retribution([0, 1, 0])
-        1
-    """
+        Args:
+            x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+            
+        Returns:
+            int: Returns 1 if the opponent has attacked, otherwise returns 0.
+            
+        Raises:
+            TypeError: If x is not a list.
+            
+        Example:
+            >>> retribution([0, 1, 0])
+            1
+        """
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
 
     retaliations = 0
 
     for i in range(len(x)):
-        if x[i] == 1:
-            retaliations += 2
-
         if retaliations > 0:
             retaliations -= 1
+
+        if x[i] == 1:
+            retaliations += 2
 
     if retaliations > 0:
         return 1
     else:
         return 0
+
 
 #Testing my strategy in a final tournament
 
@@ -489,4 +492,4 @@ print("Final tournament ranking:")
 for i in ranking:
     print(grand_competitors[i].__name__, mean_pros[i])
 
-#I observe that my strategy gets a shared bronze medal
+#I observe that my strategy gets a silver medal.
