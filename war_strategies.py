@@ -34,7 +34,7 @@ def pacifist(x: list[int]) -> list[int]:
 #The warmonger
 
 def warmonger(x: list[int]) -> list[int]:
-    "Docstring"
+    """Docstring"""
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
@@ -54,7 +54,7 @@ def copycat(x: list[int]) -> list[int]:
         if i == 0:
             actions.append(0)
         else:
-            actions.append(history[i])
+            actions.append(x[i-1])
     return actions    
 
 
@@ -121,11 +121,8 @@ def optimizer(x: list[int]) -> list[int]:
         raise TypeError("x must be a list.")
     for i in range(len(x)):
         if i == 0:
-            if x[i] == 1:
-                actions.append(1)
-            else:
                 actions.append(0)
-            continue
+                continue
         prosperity_gain = 0
         if actions[i-1] == 0 and x[i-1] == 0:
             prosperity_gain = 3
@@ -151,8 +148,11 @@ def endgamer(x: list[int]) -> list[int]:
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
     for i in range(len(x)):
+        if i == 0:
+            actions.append(0)
+            continue
         if (i+1) < 96:
-            actions.append(x[i])
+            actions.append(x[i-1])
         else:
             actions.append(1)
     return actions 
