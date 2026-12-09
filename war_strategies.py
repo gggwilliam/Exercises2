@@ -270,3 +270,24 @@ for i in ranking:
     print(static_strategies[i].__name__, mean_pros[i])
          
 #Here i observe that warmonger is the best strategy by far, and pacifist is the worst one.
+
+#trying to make my own strategy, that attacks twice when attacked once:
+
+def retribution(x: list[int]) -> int:
+    """Docstring"""
+    if not isinstance(x, list):
+        raise TypeError("x must be a list.")
+
+    retaliations = 0
+
+    for i in range(len(x)):
+        if x[i] == 1:
+            retaliations += 2
+
+        if retaliations > 0:
+            retaliations -= 1
+
+    if retaliations > 0:
+        return 1
+    else:
+        return 0
