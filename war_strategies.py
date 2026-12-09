@@ -107,3 +107,20 @@ def forgiver(x: list[int]) -> list[int]:
     return actions 
 
 print("F:", forgiver(history))
+
+
+#The raidor
+
+def raidor(x: list[int]) -> list[int]:
+    """Docstring"""
+    actions = []
+    if not isinstance(x, list):
+        raise TypeError("x must be a list.")
+    for i in range(len(x)):
+        if (i+1) % 5 == 0:
+            actions.append(1)
+        else:
+            actions.append(0)
+    return actions 
+
+print("R:", raidor(history))
