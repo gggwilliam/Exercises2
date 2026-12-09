@@ -302,15 +302,15 @@ def endgamer(x: list[int]) -> int:
         return 1
 
 
-print("H:", history)
-print("P:", pacifist(history))
-print("W:", warmonger(history))
-print("C:", copycat(history))
-print("T:", twostrikes(history))
-print("F:", forgiver(history))
-print("R:", raidor(history))
-print("O:", optimizer(history))
-print("E:", endgamer(history))
+#print("H:", history)
+#print("P:", pacifist(history))
+#print("W:", warmonger(history))
+#print("C:", copycat(history))
+#print("T:", twostrikes(history))
+#print("F:", forgiver(history))
+#print("R:", raidor(history))
+#print("O:", optimizer(history))
+#print("E:", endgamer(history))
 
 nrounds = 100
 
