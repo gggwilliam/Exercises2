@@ -124,3 +124,36 @@ def raidor(x: list[int]) -> list[int]:
     return actions 
 
 print("R:", raidor(history))
+
+
+#The optimizer
+
+def optimizer(x: list[int]) -> list[int]:
+    """Docstring"""
+    actions = []
+    if not isinstance(x, list):
+        raise TypeError("x must be a list.")
+    for i in range(len(x)):
+        if i == 0:
+            if x[i] == 1:
+                actions.append(1)
+            else:
+                actions.append(0)
+            continue
+        prosperity_gain = 0
+        if actions[i-1] == 0 and x[i-1] == 0:
+            prosperity_gain = 3
+        if actions[i-1] == 0 and x[i-1] == 1:
+            prosperity_gain = 0
+        if actions[i-1] == 1 and x[i-1] == 1:
+            prosperity_gain = 1
+        if actions[i-1] == 1 and x[i-1] == 0:
+            prosperity_gain = 5
+
+        if prosperity_gain > 1:
+            actions.append(actions[i-1])
+        else:
+            actions.append(1 - actions[i-1])
+    return actions 
+
+print("O:", optimizer(history))
