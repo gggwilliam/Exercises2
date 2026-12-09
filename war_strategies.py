@@ -84,8 +84,26 @@ def twostrikes(x: list[int]) -> list[int]:
             hits += 1
         else:
             olivebranches += 1
-
-        
     return actions 
 
 print("T:", twostrikes(history))
+
+
+#The forgiver
+
+def forgiver(x: list[int]) -> list[int]:
+    """Docstring"""
+    actions = []
+    if not isinstance(x, list):
+        raise TypeError("x must be a list.")
+    for i in range(len(x)):
+        if i < 2:
+            actions.append(0)
+        else:
+            if x[i-1] + x[i-2] == 2:
+                actions.append(1)
+            else:
+                actions.append(0)
+    return actions 
+
+print("F:", forgiver(history))
