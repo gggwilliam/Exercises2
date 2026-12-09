@@ -14,11 +14,9 @@ def random_history_generator(x: int) -> list[int]:
         history.append(np.random.randint(0,2))
     return history
 
-nevents = 10
+nevents = 100
 
 history = random_history_generator(nevents)
-
-print("H:", history)
 
 
 #The pacifist
@@ -32,8 +30,6 @@ def pacifist(x: list[int]) -> list[int]:
         actions.append(0)    
     return actions 
 
-print("P:", pacifist(history))
-
 
 #The warmonger
 
@@ -45,8 +41,6 @@ def warmonger(x: list[int]) -> list[int]:
     for i in range(len(x)):
         actions.append(1)
     return actions
-
-print("W:", warmonger(history))
 
 
 #The copycat
@@ -62,8 +56,6 @@ def copycat(x: list[int]) -> list[int]:
         else:
             actions.append(history[i])
     return actions    
-
-print("C:", copycat(history))
 
 
 #Two strikes
@@ -86,8 +78,6 @@ def twostrikes(x: list[int]) -> list[int]:
             olivebranches += 1
     return actions 
 
-print("T:", twostrikes(history))
-
 
 #The forgiver
 
@@ -106,8 +96,6 @@ def forgiver(x: list[int]) -> list[int]:
                 actions.append(0)
     return actions 
 
-print("F:", forgiver(history))
-
 
 #The raidor
 
@@ -122,8 +110,6 @@ def raidor(x: list[int]) -> list[int]:
         else:
             actions.append(0)
     return actions 
-
-print("R:", raidor(history))
 
 
 #The optimizer
@@ -156,4 +142,27 @@ def optimizer(x: list[int]) -> list[int]:
             actions.append(1 - actions[i-1])
     return actions 
 
+
+#The endgamer
+
+def endgamer(x: list[int]) -> list[int]:
+    """Docstring"""
+    actions = []
+    if not isinstance(x, list):
+        raise TypeError("x must be a list.")
+    for i in range(len(x)):
+        if (i+1) < 96:
+            actions.append(x[i])
+        else:
+            actions.append(1)
+    return actions 
+
+print("H:", history)
+print("P:", pacifist(history))
+print("W:", warmonger(history))
+print("C:", copycat(history))
+print("T:", twostrikes(history))
+print("F:", forgiver(history))
+print("R:", raidor(history))
 print("O:", optimizer(history))
+print("E:", endgamer(history))
