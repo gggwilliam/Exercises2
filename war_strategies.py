@@ -200,7 +200,7 @@ def one_v_one(x,y,z):
 #print(one_v_one(pacifist, warmonger, nrounds))
 
 
-#Tournament:
+#Tournament 1:
 
 competitors = [pacifist, warmonger, copycat, twostrikes, forgiver, raidor, optimizer, endgamer]
 
@@ -245,8 +245,8 @@ print("Adaptive tournament ranking:")
 for i in ranking:
     print(adaptive_strategies[i].__name__, mean_pros[i])
 
-#Now i observe that endgamer is the best strategy, 
-#followed by copycat and the rest on a share 3rd place
+#Now i observe that copycat is the best strategy, 
+#followed by twostrikes and forgiver and then optimizr and endgamer.
 
 #I investigate a tournament with only the static strategies:
 
