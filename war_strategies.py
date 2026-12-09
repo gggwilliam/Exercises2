@@ -24,46 +24,30 @@ history = random_history_generator(nevents)
 
 def pacifist(x: list[int]) -> int:
     """Docstring"""
-    actions = []
     if not isinstance(x, list):
-        raise TypeError("x must be a list.")
-    if len(x) == 0:
-        return 0
-
-    for i in range(len(x)):
-        actions.append(0)    
-    return actions[-1]
+        raise TypeError("x must be a list.")    
+    return 0
 
 
 #The warmonger
 
 def warmonger(x: list[int]) -> int:
     """Docstring"""
-    actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
-    if len(x) == 0:
-        return 1
-    for i in range(len(x)):
-        actions.append(1)
-    return actions[-1]
+    return 1
 
 
 #The copycat
 
 def copycat(x: list[int]) -> int:
     """Docstring"""
-    actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
     if len(x) == 0:
         return 0
-    for i in range(len(x)):
-        if i == 0:
-            actions.append(0)
-        else:
-            actions.append(x[i-1])
-    return actions[-1]    
+    else:
+        return x[-1]   
 
 
 #Two strikes
@@ -78,14 +62,14 @@ def twostrikes(x: list[int]) -> int:
     if len(x) == 0:
         return 0
     for i in range(len(x)):
-        if hits >= 2:
-            actions.append(1)
-        else:
-            actions.append(0)
         if x[i] == 1:
             hits += 1
         else:
             olivebranches += 1
+        if hits >= 2:
+            actions.append(1)
+        else:
+            actions.append(0)
     return actions[-1] 
 
 
@@ -99,10 +83,10 @@ def forgiver(x: list[int]) -> int:
     if len(x) == 0:
         return 0
     for i in range(len(x)):
-        if i < 2:
+        if i < 1:
             actions.append(0)
         else:
-            if x[i-1] + x[i-2] == 2:
+            if x[i] + x[i-1] == 2:
                 actions.append(1)
             else:
                 actions.append(0)
@@ -118,12 +102,14 @@ def raidor(x: list[int]) -> int:
         raise TypeError("x must be a list.")
     if len(x) == 0:
         return 0
+
     for i in range(len(x)):
         if (i+1) % 5 == 0:
             actions.append(1)
         else:
             actions.append(0)
-    return actions[-1] 
+
+    return actions[-1]
 
 
 #The optimizer
@@ -133,26 +119,25 @@ def optimizer(x: list[int]) -> int:
     actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
-    if len(x) == 0:
-        return 0
+    actions.append(0)
+
     for i in range(len(x)):
-        if i == 0:
-                actions.append(0)
-                continue
         prosperity_gain = 0
-        if actions[i-1] == 0 and x[i-1] == 0:
+
+        if actions[i] == 0 and x[i] == 0:
             prosperity_gain = 3
-        if actions[i-1] == 0 and x[i-1] == 1:
+        elif actions[i] == 0 and x[i] == 1:
             prosperity_gain = 0
-        if actions[i-1] == 1 and x[i-1] == 1:
+        elif actions[i] == 1 and x[i] == 1:
             prosperity_gain = 1
-        if actions[i-1] == 1 and x[i-1] == 0:
+        elif actions[i] == 1 and x[i] == 0:
             prosperity_gain = 5
 
         if prosperity_gain > 1:
-            actions.append(actions[i-1])
+            actions.append(actions[i])
         else:
-            actions.append(1 - actions[i-1])
+            actions.append(1 - actions[i])
+
     return actions[-1] 
 
 
@@ -160,30 +145,26 @@ def optimizer(x: list[int]) -> int:
 
 def endgamer(x: list[int]) -> int:
     """Docstring"""
-    actions = []
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
-    if len(x) == 0:
-        return 0
-    for i in range(len(x)):
-        if i == 0:
-            actions.append(0)
-            continue
-        if (i+1) < 96:
-            actions.append(x[i-1])
-        else:
-            actions.append(1)
-    return actions[-1] 
 
-#print("H:", history)
-#print("P:", pacifist(history))
-#print("W:", warmonger(history))
-#print("C:", copycat(history))
-#print("T:", twostrikes(history))
-#print("F:", forgiver(history))
-#print("R:", raidor(history))
-#print("O:", optimizer(history))
-#print("E:", endgamer(history))
+    if len(x) < 95:
+        if len(x) == 0:
+            return 0
+        return x[-1]
+    else:
+        return 1
+
+
+print("H:", history)
+print("P:", pacifist(history))
+print("W:", warmonger(history))
+print("C:", copycat(history))
+print("T:", twostrikes(history))
+print("F:", forgiver(history))
+print("R:", raidor(history))
+print("O:", optimizer(history))
+print("E:", endgamer(history))
 
 nrounds = 100
 
@@ -216,7 +197,7 @@ def one_v_one(x,y,z):
     p2_mean_pros = p2_pros_gain/z
     return p1_mean_pros, p2_mean_pros
 
-print(one_v_one(pacifist, warmonger, nrounds))
+#print(one_v_one(pacifist, warmonger, nrounds))
 
 
 #Tournament:
@@ -233,10 +214,59 @@ mean_pros = mean_pros/len(competitors)
 
 ranking = np.argsort(mean_pros)[::-1]
 
+print("Grand tournament ranking:")
+
 for i in ranking:
     print(competitors[i].__name__, mean_pros[i])
 
+#I observe that the top three strategies are twostrikes, endgamer and copycat. The worst ones are
+#raidor, warmonger and pacifist. I observe that the best strategies are those, that have a response
+#based on what the opponent did, whereas the worst strategies are those, that do not choose an
+#action based on what the opponent did, but just has a set pattern of peace/war.
 
+#I try a tournament with only the strategies that adapt based on the opponents move:
 
+#Tournament 2:
 
+adaptive_strategies = [copycat, twostrikes, forgiver, optimizer, endgamer]
+
+mean_pros = np.zeros(len(adaptive_strategies))
+
+for i in range(len(adaptive_strategies)):
+    for j in range(len(adaptive_strategies)):
+        mean_pros[i] += one_v_one(adaptive_strategies[i], adaptive_strategies[j], nrounds)[0]
+
+mean_pros = mean_pros/len(adaptive_strategies)
+
+ranking = np.argsort(mean_pros)[::-1]
+
+print("Adaptive tournament ranking:")
+
+for i in ranking:
+    print(adaptive_strategies[i].__name__, mean_pros[i])
+
+#Now i observe that endgamer is the best strategy, 
+#followed by copycat and the rest on a share 3rd place
+
+#I investigate a tournament with only the static strategies:
+
+#Tournament 3:
+
+static_strategies = [pacifist, warmonger, raidor]
+
+mean_pros = np.zeros(len(static_strategies))
+
+for i in range(len(static_strategies)):
+    for j in range(len(static_strategies)):
+        mean_pros[i] += one_v_one(static_strategies[i], static_strategies[j], nrounds)[0]
+
+mean_pros = mean_pros/len(static_strategies)
+
+ranking = np.argsort(mean_pros)[::-1]
+
+print("Static tournament ranking:")
+
+for i in ranking:
+    print(static_strategies[i].__name__, mean_pros[i])
          
+#Here i observe that warmonger is the best strategy by far, and pacifist is the worst one.
