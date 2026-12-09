@@ -291,3 +291,24 @@ def retribution(x: list[int]) -> int:
         return 1
     else:
         return 0
+
+#Testing my strategy in a final tournament
+
+grand_competitors = [retribution, pacifist, warmonger, copycat, twostrikes, forgiver, raidor, optimizer, endgamer]
+
+mean_pros = np.zeros(len(grand_competitors))
+
+for i in range(len(grand_competitors)):
+    for j in range(len(grand_competitors)):
+        mean_pros[i] += one_v_one(grand_competitors[i], grand_competitors[j], nrounds)[0]
+
+mean_pros = mean_pros/len(grand_competitors)
+
+ranking = np.argsort(mean_pros)[::-1]
+
+print("Final tournament ranking:")
+
+for i in ranking:
+    print(grand_competitors[i].__name__, mean_pros[i])
+
+#I observe that my strategy gets a shared bronze medal
