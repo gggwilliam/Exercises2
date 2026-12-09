@@ -157,12 +157,38 @@ def endgamer(x: list[int]) -> list[int]:
             actions.append(1)
     return actions 
 
-print("H:", history)
-print("P:", pacifist(history))
-print("W:", warmonger(history))
-print("C:", copycat(history))
-print("T:", twostrikes(history))
-print("F:", forgiver(history))
-print("R:", raidor(history))
-print("O:", optimizer(history))
-print("E:", endgamer(history))
+#print("H:", history)
+#print("P:", pacifist(history))
+#print("W:", warmonger(history))
+#print("C:", copycat(history))
+#print("T:", twostrikes(history))
+#print("F:", forgiver(history))
+#print("R:", raidor(history))
+#print("O:", optimizer(history))
+#print("E:", endgamer(history))
+
+
+def one_v_one(x,y):
+    p1_pros_gain = 0
+    p2_pros_gain = 0
+    for in in range(len(x)):
+        if x[i] == 0 and y[i] == 0:
+            p1_pros_gain += 3
+            p2_pros_gain += 3
+        if x[i] == 0 and y[i] == 1:
+            p2_pros_gain += 5
+        if x[i] == 1 and y[i] == 0:
+            p1_pros_gain += 5
+        if x[i] == 1 and y[i] == 1:
+            p1_pros_gain += 1
+            p2_pros_gain += 1
+    p1_mean_pros = p1_pros_gain/len(x)
+    p2_mean_pros = p2_pros_gain/len(x)
+    return p1_mean_pros, p2_mean_pros
+
+
+
+
+
+#strategies = [pacifist, warmonger, copycat, twotrikes, forgiver, raidor, optimizer, endgamer]
+
