@@ -1,6 +1,16 @@
 import numpy as np
 import matplotlib.pyplot
 
+#Pseudocode for the strategies:
+#I want to implement the stragegies as functions that take lists of historic actions. I want to make a function that makes a list of random events of 1s and 0s
+#as proxies for war and peace. I want to use for loops and if statements to filter the lists and make the appropriate output for the function. 
+#I want to make a function that takes two strategies and make them compete. i want to save their presperity gains aand calculate the mean and store the values
+#so i can afterwards decide which strategy maximixed presperity. I want to make a strateg myself using for loops and if statements, that reacts to 
+#the opponents previous actions. I want to make several tournaments using for loops, having every strategy compete against each other. I want to make smaller 
+#tournaments in relevant subsets of strategies to detect which ones are the best. i want to make a final tournament with all strategies including my own, 
+#and i want to try to discuss my results. 
+
+
 #attack = 1
 #olivebranch = 0
 
