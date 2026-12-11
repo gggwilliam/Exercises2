@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot
+from collections.abc import Callable
 
 #Pseudocode for the strategies:
 #I want to implement the stragegies as functions that take lists of historic actions. I want to make a function that makes a list of random events of 1s and 0s
@@ -15,8 +16,8 @@ import matplotlib.pyplot
 #olivebranch = 0
 
 def random_history_generator(x: int) -> list[int]:
-    """Docstring
-    Description: This function generates a random history of actions (0s and 1s) of length x.
+    """This function generates a random history of 
+    actions (0s and 1s) of length x.
     
     Args:
         x (int): The length of the history to be generated. Must be a positive integer
@@ -31,7 +32,7 @@ def random_history_generator(x: int) -> list[int]:
     Example:
         >>> random_history_generator(5)
         [0, 1, 0, 1, 1]
-        """
+    """
     history = []
     if not isinstance(x, int):
         raise TypeError("x must be an integer")
@@ -49,11 +50,12 @@ history = random_history_generator(nevents)
 #The pacifist
 
 def pacifist(x: list[int]) -> int:
-    """Docstring
-    Description: This function implements the pacifist strategy, which always chooses peace (0) regardless of the opponent's previous actions.
+    """This function implements the pacifist strategy, which always 
+    chooses peace (0) regardless of the opponent's previous actions.
     
     Args:
-        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        x (list[int]): A list of the opponent's previous actions. 
+            Must be a list of integers (0s and 1s).
         
     Returns:
         int: Always returns 0, indicating peace.
@@ -73,11 +75,12 @@ def pacifist(x: list[int]) -> int:
 #The warmonger
 
 def warmonger(x: list[int]) -> int:
-    """Docstring
-    Description: This function implements the warmonger strategy, which always chooses to attack (1) regardless of the opponent's previous actions.
+    """This function implements the warmonger strategy, which always chooses 
+    to attack (1) regardless of the opponent's previous actions.
     
     Args:
-        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        x (list[int]): A list of the opponent's previous actions. 
+            Must be a list of integers (0s and 1s).
         
     Returns:
         int: Always returns 1, indicating an attack.
@@ -97,11 +100,11 @@ def warmonger(x: list[int]) -> int:
 #The copycat
 
 def copycat(x: list[int]) -> int:
-    """Docstring
-    Description: This function implements the copycat strategy, which mimics the opponent's previous action.
+    """This function implements the copycat strategy, which mimics the opponent's previous action.
     
     Args:
-        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        x (list[int]): A list of the opponent's previous actions. 
+            Must be a list of integers (0s and 1s).
         
     Returns:
         int: Returns the same action as the opponent's previous action.
@@ -124,11 +127,12 @@ def copycat(x: list[int]) -> int:
 #Two strikes
 
 def twostrikes(x: list[int]) -> int:
-    """Docstring
-    Description: This function implements the two strikes strategy, which attacks after the opponent has attacked twice.
+    """This function implements the two strikes strategy, which attacks 
+    after the opponent has attacked twice.
     
     Args:
-        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        x (list[int]): A list of the opponent's previous actions. 
+            Must be a list of integers (0s and 1s).
         
     Returns:
         int: Returns 1 if the opponent has attacked twice, otherwise returns 0.
@@ -162,11 +166,12 @@ def twostrikes(x: list[int]) -> int:
 #The forgiver
 
 def forgiver(x: list[int]) -> int:
-    """Docstring
-    Description: This function implements the forgiver strategy, which forgives the opponent's previous action. Only attacks if the opponent has attacked twice in a row.
+    """This function implements the forgiver strategy, which forgives the 
+    opponent's previous action. Only attacks if the opponent has attacked twice in a row.
     
     Args:
-        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        x (list[int]): A list of the opponent's previous actions. 
+            Must be a list of integers (0s and 1s).
         
     Returns:
         int: Returns 1 if the opponent has attacked twice in a row, otherwise returns 0.
@@ -197,11 +202,12 @@ def forgiver(x: list[int]) -> int:
 #The raidor
 
 def raidor(x: list[int]) -> int:
-    """Docstring
-    Description: This function implements the raidor strategy, which attacks every 5th round regardless of the opponent's previous actions.
+    """This function implements the raidor strategy, which attacks 
+    every 5th round regardless of the opponent's previous actions.
     
     Args:
-        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        x (list[int]): A list of the opponent's previous actions. 
+            Must be a list of integers (0s and 1s).
         
     Returns:
         int: Returns 1 if the current round is the 5th round, otherwise returns 0.
@@ -231,11 +237,12 @@ def raidor(x: list[int]) -> int:
 #The optimizer
 
 def optimizer(x: list[int]) -> int:
-    """Docstring
-    Description: This function implements the optimizer strategy, which chooses the action that maximizes prosperity, based on the opponent's previous actions.
+    """This function implements the optimizer strategy, which chooses 
+    the action that maximizes prosperity, based on the opponent's previous actions.
     
     Args:
-        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        x (list[int]): A list of the opponent's previous actions. 
+            Must be a list of integers (0s and 1s).
         
     Returns:
         int: Returns the action that maximizes prosperity.
@@ -275,11 +282,13 @@ def optimizer(x: list[int]) -> int:
 #The endgamer
 
 def endgamer(x: list[int]) -> int:
-    """Docstring
-    Description: This function implements the endgamer strategy, which copycats the first 95 times but then attacks in the last 5 rounds of the game, regardless of the opponent's previous actions.
+    """This function implements the endgamer strategy, which copycats the first 
+    95 times but then attacks in the last 5 rounds of the game, regardless of the 
+    opponent's previous actions.
     
     Args:
-        x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+        x (list[int]): A list of the opponent's previous actions. 
+            Must be a list of integers (0s and 1s).
         
     Returns:
         int: Returns 1 if the current round is in the last 5 rounds, otherwise returns 0.
@@ -314,9 +323,10 @@ def endgamer(x: list[int]) -> int:
 
 nrounds = 100
 
-def one_v_one(x: callable, y: callable, z: int) -> tuple[float, float]:
-    """Docstring
-    Description: This function simulates a one-on-one game between two strategies, x and y, for z rounds. It calculates the mean prosperity gained by each strategy over the rounds.
+def one_v_one(x: Callable, y: Callable, z: int) -> tuple[float, float]:
+    """This function simulates a one-on-one game between two 
+    strategies, x and y, for z rounds. It calculates the mean prosperity gained by 
+    each strategy over the rounds.
     
     Args:
         x (function): The first strategy function.
@@ -324,7 +334,8 @@ def one_v_one(x: callable, y: callable, z: int) -> tuple[float, float]:
         z (int): The number of rounds to simulate. Must be a positive integer.
         
     Returns:
-        tuple[float, float]: A tuple containing the mean prosperity gained by strategy x and strategy y over z rounds
+        tuple[float, float]: A tuple containing the mean prosperity gained by strategy 
+            x and strategy y over z rounds
         
     Raises:
         TypeError: If z is not an integer.
@@ -332,7 +343,8 @@ def one_v_one(x: callable, y: callable, z: int) -> tuple[float, float]:
         
     Example:
         >>> one_v_one(pacifist, warmonger, 10)
-        (0.0, 5.0)"""
+        (0.0, 5.0)
+    """
     if not isinstance(z, int):
         raise TypeError("z must be an integer.")
     if z <= 0:
@@ -439,22 +451,24 @@ for i in ranking:
 
 
 def retribution(x: list[int]) -> int:
-    """Docstring
-        Description: This function implements the retribution strategy, which attacks twice when attacked once by the opponent. 2 counterattacks are given for every attack by the opponent.
+    """This function implements the retribution strategy, which attacks twice 
+    when attacked once by the opponent. 2 counterattacks are given for every 
+    attack by the opponent.
         
-        Args:
-            x (list[int]): A list of the opponent's previous actions. Must be a list of integers (0s and 1s).
+    Args:
+        x (list[int]): A list of the opponent's previous actions. 
+            Must be a list of integers (0s and 1s).
             
-        Returns:
-            int: Returns 1 if the opponent has attacked, otherwise returns 0.
+    Returns:
+        int: Returns 1 if the opponent has attacked, otherwise returns 0.
             
-        Raises:
-            TypeError: If x is not a list.
+    Raises:
+        TypeError: If x is not a list.
             
-        Example:
-            >>> retribution([0, 1, 0])
-            1
-        """
+    Example:
+        >>> retribution([0, 1, 0])
+        1
+    """
     if not isinstance(x, list):
         raise TypeError("x must be a list.")
 
